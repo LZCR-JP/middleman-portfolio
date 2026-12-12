@@ -12,6 +12,8 @@ end
 page '/*.xml', layout: false
 page '/*.json', layout: false
 page '/*.txt', layout: false
+ignore '/partials/*'
+ignore '/stylesheets/bootstrap/*'
 
 # With alternative layout
 # page '/path/to/file.html', layout: 'other_layout'
