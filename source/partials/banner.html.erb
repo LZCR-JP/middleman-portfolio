@@ -1,6 +1,6 @@
 <div class="street">
   <nav class="street-nav" aria-label="Main">
-    <span class="open-sign"><span lang="ja">営業中</span> Open to work</span>
+    <span class="open-sign">Open to work</span>
     <div class="street-links">
       <% data.sections.each do |section| %>
         <a href="#<%= section.slug %>"><%= section.name %></a>
@@ -29,5 +29,5 @@
       </a>
     <% end %>
   </main>
-  <p class="street-hint">Pick a shutter to open</p>
+  <p class="street-hint">Select a section to view</p>
 </div>

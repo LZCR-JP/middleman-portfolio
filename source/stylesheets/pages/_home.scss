@@ -17,15 +17,12 @@
   padding: 20px 0;
 }
 
-// Shops hang a 営業中 ("open for business") sign on the door
 .open-sign {
   padding: 6px 14px;
   border: 2px solid $paint-red;
   border-radius: 4px;
   color: $cream;
   font-weight: 700;
-
-  [lang="ja"] { margin-right: 6px; }
 }
 
 // Phones use the shops as the menu
