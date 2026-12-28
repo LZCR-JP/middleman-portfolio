@@ -3,7 +3,7 @@
 .paint-amber { --paint: #{$paint-amber}; }
 .paint-green { --paint: #{$paint-green}; }
 .paint-teal  { --paint: #{$paint-teal}; }
-.paint-pink  { --paint: #{$paint-pink}; }
+.paint-orange { --paint: #{$paint-orange}; }
 
 // Metal roll-up shutter, like the ones on a Tokyo shopping street
 @mixin shutter($slat) {
