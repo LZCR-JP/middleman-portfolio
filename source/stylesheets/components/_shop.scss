@@ -70,7 +70,11 @@
   background: radial-gradient(circle at 50% 20%, $cream, var(--paint));
 }
 
-.shop .awning { z-index: 1; position: relative; }
+.shop .awning {
+  position: relative;
+  z-index: 1;
+  margin-top: auto; // keeps awnings in line if a sign wraps to two lines
+}
 
 .shop-shutter {
   @include shutter(11px);
@@ -96,17 +100,10 @@
 @media (min-width: 768px) {
   .shops {
     grid-template-columns: repeat(5, 1fr);
-    align-items: end;
     gap: 6px;
 
     .shop:first-child { grid-column: auto; }
   }
-
-  // Uneven roofs, like a real street
-  .shop:nth-child(2) .shop-sign { padding-top: 44px; }
-  .shop:nth-child(3) .shop-sign { padding-top: 26px; }
-  .shop:nth-child(4) .shop-sign { padding-top: 58px; }
-  .shop:nth-child(5) .shop-sign { padding-top: 34px; }
 
   .shop-name { font-size: clamp(15px, 1.7vw, 24px); }
   .shop-window { height: clamp(110px, 18vh, 170px); }
