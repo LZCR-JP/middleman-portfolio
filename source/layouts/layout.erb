@@ -1,15 +1,23 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport"
           content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <!-- Use the title from a page's frontmatter if it has one -->
-    <title><%= current_page.data.title || "Portfolio" %></title>
+    <% title = current_page.data.title || "Lance Roraldo | Full-Stack Developer in Tokyo" %>
+    <% description = "Junior full-stack developer in Tokyo building web apps with Ruby on Rails, PostgreSQL and AI (OpenAI API). Le Wagon Tokyo graduate." %>
+    <title><%= title %></title>
+    <meta name="description" content="<%= description %>">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<%= title %>">
+    <meta property="og:description" content="<%= description %>">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.1.2/css/all.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css">
     <%= stylesheet_link_tag "site" %>
-    <%= javascript_include_tag "site" %>
+    <%= javascript_include_tag "site", defer: true %>
   </head>
   <body>
     <%= yield %>

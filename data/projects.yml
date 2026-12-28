@@ -1,34 +1,21 @@
-- name: Longest Word Game
-  description: Decent description of the app
-  image: projects/placeholder.png
-  url: https://www.google.com
-  github: https://www.github.com
+- name: Swipe & Bite
+  description: >-
+    AI group restaurant picker. Everyone swipes on food and vibe photos, and the
+    app turns the group's swipes into 3 ranked real restaurants (Google Places +
+    OpenAI), with a safe fallback when the AI fails. Lead developer in a team of 3.
+  stack: [Rails 8, PostgreSQL, Hotwire, OpenAI, Google Places, Heroku]
+  image: projects/swipe-and-bite.png
+  url: https://www.swipeandbite.site
+  github: https://github.com/LZCR-JP/swipe-and-bite
   online: true
 
-- name: Movie Watchlist
-  description: Decent description of the app
-  image: projects/placeholder.png
-  url: https://www.google.com
-  github: https://www.github.com
+- name: OnlyGains
+  description: >-
+    AI personal workout coach. Pick a coach, get a plan built for you, then
+    adjust it in chat. I built the coach chat and the AI tool calls (exercise
+    alternatives, workout logging).
+  stack: [Rails 8, PostgreSQL, Hotwire, OpenAI, Three.js, Heroku]
+  image: projects/onlygains.png
+  url: https://ai-assistant-lzcr-jp-1ced9df92add.herokuapp.com/
+  github: https://github.com/LZCR-JP/only_gains
   online: true
-
-- name: AI Assistant
-  description: Decent description of the app
-  image: projects/placeholder.png
-  url: https://www.google.com
-  github: https://www.github.com
-  online: true
-
-- name: Final project
-  description: Decent description of the app
-  image: projects/placeholder.png
-  url: https://www.google.com
-  github: https://www.github.com
-  online: true
-
-- name: Yelp
-  description: Decent description of the app
-  image: projects/placeholder.png
-  url: https://www.google.com
-  github: https://www.github.com
-  online: false

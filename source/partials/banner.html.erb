@@ -1,6 +1,36 @@
-<div class="row justify-content-center banner">
-  <div class="col-12 d-flex flex-column justify-content-center align-items-center h-100">
-    <%= image_tag 'placeholder.png', alt: "profile photo", class: 'avatar' %>
-    <h1 class="title-main">Portfolio</h1>
+<header class="yard">
+  <nav class="yard-nav" aria-label="Main">
+    <span class="yard-logo">Lance.</span>
+    <div class="yard-links">
+      <% data.sections.each do |section| %>
+        <a href="#<%= section.slug %>"><%= section.nav %></a>
+      <% end %>
+    </div>
+    <a href="#hello" class="yard-cta">Let's talk</a>
+  </nav>
+
+  <div class="crane" aria-hidden="true">
+    <div class="crane-trolley">
+      <div class="crane-cable"></div>
+      <div class="crane-claw"></div>
+    </div>
   </div>
-</div>
+
+  <div class="yard-intro">
+    <h1>Lance Roraldo</h1>
+    <p>Full-stack developer in Tokyo. I build web apps with Ruby on Rails and AI.</p>
+  </div>
+
+  <div class="yard-stage">
+    <p class="yard-title" aria-hidden="true">Portfolio</p>
+    <div class="boxes">
+      <% data.sections.each do |section| %>
+        <a href="#<%= section.slug %>" class="box paint-<%= section.paint %>" aria-label="Open <%= section.nav %>">
+          <span class="box-label"><%= section.label.join('<br>') %></span>
+        </a>
+      <% end %>
+    </div>
+  </div>
+
+  <p class="yard-hint">Pick a container</p>
+</header>

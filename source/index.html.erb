@@ -1,10 +1,16 @@
-<div class="container ">
-  <!-- Banner Section -->
-  <%= partial 'partials/banner' %>
-  <!-- About Section -->
-  <%= partial 'partials/about' %>
-  <!-- Projects Section -->
-  <%= partial 'partials/projects' %>
-  <!-- Social Links Section -->
-  <%= partial 'partials/social' %>
-</div>
+<!-- Blue yard: menu, crane, title and the clickable containers -->
+<%= partial 'partials/banner' %>
+
+<!-- One dialog per container. Each opens from its own link (#work, #about...) -->
+<% data.sections.each do |section| %>
+  <dialog class="crate paint-<%= section.paint %>" id="<%= section.slug %>" aria-labelledby="<%= section.slug %>-title">
+    <div class="crate-panel">
+      <a href="#" class="crate-close">Close <span aria-hidden="true">&times;</span></a>
+      <%= partial "partials/#{section.slug}" %>
+    </div>
+    <div class="crate-door crate-door-left" aria-hidden="true">
+      <span class="crate-label"><%= section.label.join('<br>') %></span>
+    </div>
+    <div class="crate-door crate-door-right" aria-hidden="true"></div>
+  </dialog>
+<% end %>

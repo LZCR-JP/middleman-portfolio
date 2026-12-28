@@ -1,17 +1,25 @@
-.button-social {
-  padding: 0 16px;
-  position: relative;
-  font-size: 20px;
+.btn-crate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px; // comfortable tap size
+  padding: 8px 20px;
+  border: 2px solid $paint-orange;
+  border-radius: 999px;
+  background: $paint-orange;
+  color: $night;
+  font-weight: 600;
+  text-decoration: none;
 
   &:hover {
-    opacity: 0.7;
+    background: white;
+    border-color: white;
+    color: $night;
   }
 }
 
-.button-social-link {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+.btn-crate-outline {
+  background: transparent;
+  border-color: rgba(white, 0.5);
+  color: white;
 }

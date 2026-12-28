@@ -1,0 +1,10 @@
+<h2 id="toolkit-title">What I <em>build with.</em></h2>
+<div class="skills">
+  <% data.skills.each do |skill| %>
+    <div class="skill">
+      <i class="<%= skill.icon %>" aria-hidden="true"></i>
+      <span><%= skill.name %></span>
+    </div>
+  <% end %>
+</div>
+<p>Also: OpenAI API via RubyLLM, Google Places and Maps APIs, Hotwire (Turbo, Stimulus).</p>

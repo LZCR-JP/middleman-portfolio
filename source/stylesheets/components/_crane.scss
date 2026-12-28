@@ -1,0 +1,51 @@
+.crane {
+  --crane-x: 78vw;
+  --cable: 24px;
+  position: relative;
+  z-index: 3;
+  height: 6px;
+  background: linear-gradient(#DCE8FF, #7FA4EE);
+  pointer-events: none;
+}
+
+.crane-trolley {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 0;
+  transform: translateX(var(--crane-x));
+  transition: transform 0.4s ease;
+
+  // Motor on the rail
+  &::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 24px;
+    margin-left: -22px;
+    border-radius: 3px;
+    background: linear-gradient(white, #B9CDF5);
+  }
+}
+
+.crane-cable {
+  width: 4px;
+  height: var(--cable);
+  margin-left: -2px;
+  background: #DCE8FF;
+  transition: height 0.4s ease;
+}
+
+// Bar with a hook at each end
+.crane-claw {
+  width: 96px;
+  height: 32px;
+  margin-left: -48px;
+  border: 5px solid #DCE8FF;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crane-trolley, .crane-cable, .box { transition: none; }
+}

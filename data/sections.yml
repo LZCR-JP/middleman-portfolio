@@ -1,0 +1,25 @@
+# One entry = one shipping container on the home page.
+# slug:  the #hash in the URL, and the partial it opens (source/partials/<slug>.html.erb)
+# label: painted on the container, one line per item
+# nav:   text in the top menu
+# paint: colour class, see source/stylesheets/components/_container_box.scss
+- slug: work
+  label: [The, Work]
+  nav: Work
+  paint: red
+- slug: about
+  label: [About, Me]
+  nav: About
+  paint: orange
+- slug: process
+  label: [Pro, cess]
+  nav: Process
+  paint: yellow
+- slug: toolkit
+  label: [Tool, Kit]
+  nav: Tool kit
+  paint: sky
+- slug: hello
+  label: [Say, Hello]
+  nav: Contact
+  paint: navy

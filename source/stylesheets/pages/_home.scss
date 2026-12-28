@@ -1,1 +1,93 @@
-// Specific CSS for your home-page
+// The blue container yard
+.yard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: linear-gradient($yard-blue 70%, $yard-blue-dark);
+  color: white;
+}
+
+.yard-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 24px;
+
+  a {
+    color: white;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+    &:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+  }
+}
+
+.yard-logo {
+  font-family: $headers-font;
+  font-size: 20px;
+}
+
+// Phones use the containers as the menu
+.yard-links {
+  display: none;
+  gap: 28px;
+
+  @media (min-width: 768px) { display: flex; }
+}
+
+.yard-cta {
+  padding: 8px 18px;
+  border: 1px solid rgba(white, 0.6);
+  border-radius: 999px;
+}
+
+.yard-intro {
+  padding: 72px 20px 0; // leaves room for the crane on phones
+
+  h1 {
+    margin-bottom: 8px;
+    font-size: clamp(26px, 3vw, 40px);
+  }
+
+  p {
+    max-width: 32ch;
+    margin: 0;
+    font-size: 18px;
+  }
+}
+
+.yard-stage {
+  width: 100%;
+  margin-top: auto;
+  padding: 24px 20px 0;
+}
+
+// Giant title that runs off both edges, partly hidden behind the containers
+.yard-title {
+  display: flex;
+  justify-content: center;
+  margin: 0 -20px 8px;
+  color: #DCE8FF;
+  font-family: $headers-font;
+  font-size: 17.5vw;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.yard-hint {
+  margin: 0;
+  padding: 24px 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .yard-nav { padding: 20px 40px 28px; }
+  .yard-intro { padding: 36px 40px 0; }
+  .yard-title { margin-bottom: -5vw; }
+  .boxes { max-width: 960px; margin: 0 auto; }
+}

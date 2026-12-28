@@ -1,0 +1,28 @@
+.steps {
+  display: grid;
+  gap: 28px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  li {
+    counter-increment: step;
+
+    &::before {
+      content: counter(step);
+      color: $paint-yellow;
+      font-family: $headers-font;
+      font-size: 32px;
+      line-height: 1.2;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+}

@@ -1,0 +1,114 @@
+// Colours shared by the small containers (.box) and the opened ones (.crate)
+.paint-red    { --paint: #{$paint-red};    --ink: white; }
+.paint-orange { --paint: #{$paint-orange}; --ink: #{$navy}; }
+.paint-yellow { --paint: #{$paint-yellow}; --ink: #{$navy}; }
+.paint-sky    { --paint: #{$paint-sky};    --ink: #{$navy}; }
+.paint-navy   { --paint: #{$paint-navy};   --ink: white; }
+
+// The ridges of the metal walls
+@mixin ridges($size) {
+  background-color: var(--paint);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(black, 0.16) 0,
+    rgba(black, 0.16) 2px,
+    transparent 2px,
+    transparent $size * 0.5,
+    rgba(white, 0.14) $size * 0.5,
+    transparent $size
+  );
+}
+
+.boxes {
+  --depth: 18px; // how deep the containers look
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--depth) + 8px) calc(var(--depth) + 10px);
+  padding-right: var(--depth);
+}
+
+.box {
+  @include ridges(12px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 88px;
+  padding: 0 14px;
+  border: 3px solid rgba(black, 0.18);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.4s ease;
+
+  // First container is full width on phones, so 5 boxes make a tidy stack
+  &:first-child {
+    grid-column: 1 / -1;
+  }
+
+  // Roof
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 3px);
+    left: -3px;
+    right: -3px;
+    height: var(--depth);
+    background: linear-gradient(rgba(white, 0.3), rgba(white, 0.3)), var(--paint);
+    transform: skewX(-45deg);
+    transform-origin: bottom;
+  }
+
+  // Side wall
+  &::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    left: calc(100% + 3px);
+    width: var(--depth);
+    background: linear-gradient(rgba(black, 0.3), rgba(black, 0.3)), var(--paint);
+    transform: skewY(-45deg);
+    transform-origin: left;
+  }
+
+  &:hover {
+    color: var(--ink);
+    transform: translateY(-6px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+  }
+
+  &.is-lifted {
+    z-index: 2;
+    transform: translateY(-40px);
+  }
+}
+
+.box-label {
+  font-family: $headers-font;
+  font-size: 22px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  // Two containers stacked on three
+  .boxes {
+    --depth: 26px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: calc(var(--depth) + 2px) calc(var(--depth) + 14px);
+  }
+
+  .box {
+    grid-column: span 2;
+    height: clamp(96px, 15vh, 140px);
+    padding: 0 22px;
+
+    &:first-child { grid-column: 2 / span 2; }
+  }
+
+  .box-label { font-size: clamp(22px, 2.4vw, 34px); }
+}
