@@ -1,0 +1,117 @@
+// Colours shared by the small shops (.shop) and the opened ones (.interior)
+.paint-red   { --paint: #{$paint-red}; }
+.paint-amber { --paint: #{$paint-amber}; }
+.paint-green { --paint: #{$paint-green}; }
+.paint-teal  { --paint: #{$paint-teal}; }
+.paint-pink  { --paint: #{$paint-pink}; }
+
+// Metal roll-up shutter, like the ones on a Tokyo shopping street
+@mixin shutter($slat) {
+  background: repeating-linear-gradient(
+    #A6A8AF 0,
+    #8B8D95 $slat - 3px,
+    #5B5D65 $slat - 2px,
+    #5B5D65 $slat
+  );
+  border-bottom: 6px solid #44464D;
+}
+
+// Striped cloth with a scalloped edge
+.awning {
+  --stripe: 24px;
+  display: block;
+  height: 34px;
+  background: repeating-linear-gradient(90deg, var(--paint) 0 var(--stripe), $cream var(--stripe) calc(var(--stripe) * 2));
+  -webkit-mask: radial-gradient(circle at 50% 0, black 70%, transparent 72%) 0 100% / var(--stripe) 14px repeat-x,
+    linear-gradient(black, black) 0 0 / 100% 21px no-repeat;
+  mask: radial-gradient(circle at 50% 0, black 70%, transparent 72%) 0 100% / var(--stripe) 14px repeat-x,
+    linear-gradient(black, black) 0 0 / 100% 21px no-repeat;
+}
+
+.shop {
+  display: flex;
+  flex-direction: column;
+  background: $wall;
+  color: $cream;
+  text-decoration: none;
+
+  &:hover { color: $cream; }
+
+  &:focus-visible {
+    outline: 3px solid $cream;
+    outline-offset: 4px;
+  }
+}
+
+.shop-sign {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px 14px;
+  line-height: 1.25;
+}
+
+.shop-ja {
+  color: var(--paint);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.shop-name {
+  font-family: $headers-font;
+  font-size: 19px;
+}
+
+// Lit room behind the shutter
+.shop-window {
+  position: relative;
+  height: 72px;
+  margin: -13px 12px 0; // tucked behind the awning edge
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 20%, $cream, var(--paint));
+}
+
+.shop .awning { z-index: 1; position: relative; }
+
+.shop-shutter {
+  @include shutter(11px);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transition: transform 0.4s ease;
+}
+
+.shop:hover .shop-shutter { transform: translateY(-35%); }
+.shop.is-open .shop-shutter { transform: translateY(-92%); }
+
+.shops {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  .shop:first-child { grid-column: 1 / -1; }
+}
+
+@media (min-width: 768px) {
+  .shops {
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    gap: 6px;
+
+    .shop:first-child { grid-column: auto; }
+  }
+
+  // Uneven roofs, like a real street
+  .shop:nth-child(2) .shop-sign { padding-top: 44px; }
+  .shop:nth-child(3) .shop-sign { padding-top: 26px; }
+  .shop:nth-child(4) .shop-sign { padding-top: 58px; }
+  .shop:nth-child(5) .shop-sign { padding-top: 34px; }
+
+  .shop-name { font-size: clamp(15px, 1.7vw, 24px); }
+  .shop-window { height: clamp(110px, 18vh, 170px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-shutter { transition: none; }
+}

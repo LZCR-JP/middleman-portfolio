@@ -1,3 +1,7 @@
 [build]
   command = "bundle exec middleman build"
   publish = "build"
+
+# The Japanese shop signs need a UTF-8 build
+[build.environment]
+  LANG = "C.UTF-8"

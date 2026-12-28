@@ -1,0 +1,25 @@
+# One entry = one shop on the home page street.
+# slug:  the #hash in the URL, and the partial it opens (source/partials/<slug>.html.erb)
+# name:  English sign
+# ja:    Japanese sign
+# paint: awning colour, see source/stylesheets/components/_shop.scss
+- slug: projects
+  name: Projects
+  ja: 作品
+  paint: red
+- slug: about
+  name: About me
+  ja: 自己紹介
+  paint: amber
+- slug: process
+  name: How I work
+  ja: 進め方
+  paint: green
+- slug: skills
+  name: Skills
+  ja: 道具
+  paint: teal
+- slug: contact
+  name: Contact
+  ja: 連絡先
+  paint: pink

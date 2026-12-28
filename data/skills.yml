@@ -1,0 +1,20 @@
+- name: Ruby on Rails
+  icon: devicon-rails-plain colored
+- name: Ruby
+  icon: devicon-ruby-plain colored
+- name: JavaScript
+  icon: devicon-javascript-plain colored
+- name: PostgreSQL
+  icon: devicon-postgresql-plain colored
+- name: HTML
+  icon: devicon-html5-plain colored
+- name: CSS
+  icon: devicon-css3-plain colored
+- name: SCSS
+  icon: devicon-sass-original colored
+- name: Bootstrap
+  icon: devicon-bootstrap-plain colored
+- name: Git & GitHub
+  icon: devicon-github-original
+- name: Heroku
+  icon: devicon-heroku-original colored

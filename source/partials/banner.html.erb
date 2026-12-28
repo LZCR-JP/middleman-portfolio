@@ -1,6 +1,33 @@
-<div class="row justify-content-center banner">
-  <div class="col-12 d-flex flex-column justify-content-center align-items-center h-100">
-    <%= image_tag 'placeholder.png', alt: "profile photo", class: 'avatar' %>
-    <h1 class="title-main">Portfolio</h1>
-  </div>
+<div class="street">
+  <nav class="street-nav" aria-label="Main">
+    <span class="open-sign"><span lang="ja">営業中</span> Open to work</span>
+    <div class="street-links">
+      <% data.sections.each do |section| %>
+        <a href="#<%= section.slug %>"><%= section.name %></a>
+      <% end %>
+    </div>
+  </nav>
+
+  <header class="intro">
+    <div class="intro-text">
+      <h1>Lance Roraldo</h1>
+      <p class="intro-story">I ran a shop for nine years.<br>Now I build web apps.</p>
+      <p>Full-stack developer in Tokyo, working with Ruby on Rails and AI.</p>
+    </div>
+    <%= image_tag 'lance.jpg', alt: 'Lance Roraldo, smiling, in glasses and a dark jacket', class: 'intro-photo', width: 720, height: 720 %>
+  </header>
+
+  <main class="shops">
+    <% data.sections.each do |section| %>
+      <a href="#<%= section.slug %>" class="shop paint-<%= section.paint %>" aria-label="Open <%= section.name %>">
+        <span class="shop-sign">
+          <span class="shop-ja" lang="ja"><%= section.ja %></span>
+          <span class="shop-name"><%= section.name %></span>
+        </span>
+        <span class="awning"></span>
+        <span class="shop-window"><span class="shop-shutter"></span></span>
+      </a>
+    <% end %>
+  </main>
+  <p class="street-hint">Pick a shop to look inside</p>
 </div>

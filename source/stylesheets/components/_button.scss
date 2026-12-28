@@ -1,17 +1,25 @@
-.button-social {
-  padding: 0 16px;
-  position: relative;
-  font-size: 20px;
+.btn-shop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px; // comfortable tap size
+  padding: 8px 20px;
+  border: 2px solid $cream;
+  border-radius: 4px;
+  background: $cream;
+  color: $street-black;
+  font-weight: 700;
+  text-decoration: none;
 
   &:hover {
-    opacity: 0.7;
+    background: white;
+    border-color: white;
+    color: $street-black;
   }
 }
 
-.button-social-link {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+.btn-shop-outline {
+  background: transparent;
+  border-color: rgba(white, 0.5);
+  color: white;
 }

@@ -1,10 +1,19 @@
-<div class="container ">
-  <!-- Banner Section -->
-  <%= partial 'partials/banner' %>
-  <!-- About Section -->
-  <%= partial 'partials/about' %>
-  <!-- Projects Section -->
-  <%= partial 'partials/projects' %>
-  <!-- Social Links Section -->
-  <%= partial 'partials/social' %>
-</div>
+<!-- Intro with photo, then a street of clickable shops -->
+<%= partial 'partials/banner' %>
+
+<!-- One dialog per shop. Each opens from its own link (#projects, #about...) -->
+<% data.sections.each do |section| %>
+  <dialog class="interior paint-<%= section.paint %>" id="<%= section.slug %>" aria-labelledby="<%= section.slug %>-title">
+    <div class="interior-sign">
+      <span><%= section.name %> <span lang="ja"><%= section.ja %></span></span>
+      <a href="#" class="interior-close">Close</a>
+    </div>
+    <div class="awning"></div>
+    <div class="interior-room">
+      <div class="interior-panel">
+        <%= partial "partials/#{section.slug}" %>
+      </div>
+      <div class="interior-shutter" aria-hidden="true"></div>
+    </div>
+  </dialog>
+<% end %>
