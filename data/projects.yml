@@ -14,7 +14,7 @@
     AI personal workout coach. Pick a coach, get a plan built for you, then
     adjust it in chat. I built the coach chat and the AI tool calls (exercise
     alternatives, workout logging).
-  stack: [Rails 8, PostgreSQL, Hotwire, OpenAI, Three.js, Heroku]
+  stack: [Rails 8, PostgreSQL, Hotwire, OpenAI, Heroku]
   image: projects/onlygains.png
   url: https://ai-assistant-lzcr-jp-1ced9df92add.herokuapp.com/
   github: https://github.com/LZCR-JP/only_gains
