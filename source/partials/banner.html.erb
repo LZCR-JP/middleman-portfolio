@@ -1,36 +1,33 @@
-<header class="yard">
-  <nav class="yard-nav" aria-label="Main">
-    <span class="yard-logo">Lance.</span>
-    <div class="yard-links">
+<div class="street">
+  <nav class="street-nav" aria-label="Main">
+    <span class="open-sign"><span lang="ja">営業中</span> Open to work</span>
+    <div class="street-links">
       <% data.sections.each do |section| %>
-        <a href="#<%= section.slug %>"><%= section.nav %></a>
+        <a href="#<%= section.slug %>"><%= section.name %></a>
       <% end %>
     </div>
-    <a href="#hello" class="yard-cta">Let's talk</a>
   </nav>
 
-  <div class="crane" aria-hidden="true">
-    <div class="crane-trolley">
-      <div class="crane-cable"></div>
-      <div class="crane-claw"></div>
+  <header class="intro">
+    <div class="intro-text">
+      <h1>Lance Roraldo</h1>
+      <p class="intro-story">I ran a shop for nine years.<br>Now I build web apps.</p>
+      <p>Full-stack developer in Tokyo, working with Ruby on Rails and AI.</p>
     </div>
-  </div>
+    <%= image_tag 'lance.jpg', alt: 'Lance Roraldo, smiling, in glasses and a dark jacket', class: 'intro-photo', width: 720, height: 720 %>
+  </header>
 
-  <div class="yard-intro">
-    <h1>Lance Roraldo</h1>
-    <p>Full-stack developer in Tokyo. I build web apps with Ruby on Rails and AI.</p>
-  </div>
-
-  <div class="yard-stage">
-    <p class="yard-title" aria-hidden="true">Portfolio</p>
-    <div class="boxes">
-      <% data.sections.each do |section| %>
-        <a href="#<%= section.slug %>" class="box paint-<%= section.paint %>" aria-label="Open <%= section.nav %>">
-          <span class="box-label"><%= section.label.join('<br>') %></span>
-        </a>
-      <% end %>
-    </div>
-  </div>
-
-  <p class="yard-hint">Pick a container</p>
-</header>
+  <main class="shops">
+    <% data.sections.each do |section| %>
+      <a href="#<%= section.slug %>" class="shop paint-<%= section.paint %>" aria-label="Open <%= section.name %>">
+        <span class="shop-sign">
+          <span class="shop-ja" lang="ja"><%= section.ja %></span>
+          <span class="shop-name"><%= section.name %></span>
+        </span>
+        <span class="awning"></span>
+        <span class="shop-window"><span class="shop-shutter"></span></span>
+      </a>
+    <% end %>
+  </main>
+  <p class="street-hint">Pick a shop to look inside</p>
+</div>

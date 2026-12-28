@@ -15,7 +15,7 @@
 
     &::before {
       content: counter(step);
-      color: $paint-yellow;
+      color: var(--paint);
       font-family: $headers-font;
       font-size: 32px;
       line-height: 1.2;

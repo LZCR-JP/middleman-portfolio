@@ -3,10 +3,9 @@
 @import "avatar";
 @import "button";
 @import "cards";
-@import "container_box";
-@import "crane";
-@import "crate";
 @import "form_legend_clear";
 @import "navbar";
+@import "shop"; // before interior, which uses its shutter mixin
+@import "interior";
 @import "skills";
 @import "steps";

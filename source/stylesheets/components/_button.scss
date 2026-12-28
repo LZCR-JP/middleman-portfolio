@@ -1,24 +1,24 @@
-.btn-crate {
+.btn-shop {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px; // comfortable tap size
   padding: 8px 20px;
-  border: 2px solid $paint-orange;
-  border-radius: 999px;
-  background: $paint-orange;
-  color: $night;
-  font-weight: 600;
+  border: 2px solid $cream;
+  border-radius: 4px;
+  background: $cream;
+  color: $street-black;
+  font-weight: 700;
   text-decoration: none;
 
   &:hover {
     background: white;
     border-color: white;
-    color: $night;
+    color: $street-black;
   }
 }
 
-.btn-crate-outline {
+.btn-shop-outline {
   background: transparent;
   border-color: rgba(white, 0.5);
   color: white;

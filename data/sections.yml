@@ -1,25 +1,25 @@
-# One entry = one shipping container on the home page.
+# One entry = one shop on the home page street.
 # slug:  the #hash in the URL, and the partial it opens (source/partials/<slug>.html.erb)
-# label: painted on the container, one line per item
-# nav:   text in the top menu
-# paint: colour class, see source/stylesheets/components/_container_box.scss
-- slug: work
-  label: [The, Work]
-  nav: Work
+# name:  English sign
+# ja:    Japanese sign
+# paint: awning colour, see source/stylesheets/components/_shop.scss
+- slug: projects
+  name: Projects
+  ja: 作品
   paint: red
 - slug: about
-  label: [About, Me]
-  nav: About
-  paint: orange
+  name: About me
+  ja: 自己紹介
+  paint: amber
 - slug: process
-  label: [Pro, cess]
-  nav: Process
-  paint: yellow
-- slug: toolkit
-  label: [Tool, Kit]
-  nav: Tool kit
-  paint: sky
-- slug: hello
-  label: [Say, Hello]
-  nav: Contact
-  paint: navy
+  name: How I work
+  ja: 進め方
+  paint: green
+- slug: skills
+  name: Skills
+  ja: 道具
+  paint: teal
+- slug: contact
+  name: Contact
+  ja: 連絡先
+  paint: pink

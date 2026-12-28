@@ -1,93 +1,116 @@
-// The black container yard
-.yard {
+// The home page: intro on top, a street of shops at the bottom
+.street {
   display: flex;
   flex-direction: column;
+  max-width: 1280px;
   min-height: 100vh;
   min-height: 100svh;
-  overflow: hidden;
-  background: linear-gradient($yard-black 70%, $yard-floor);
+  margin: 0 auto;
+  padding: 0 20px;
   color: white;
 }
 
-.yard-nav {
+.street-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px 24px;
+  padding: 20px 0;
+}
+
+// Shops hang a 営業中 ("open for business") sign on the door
+.open-sign {
+  padding: 6px 14px;
+  border: 2px solid $paint-red;
+  border-radius: 4px;
+  color: $cream;
+  font-weight: 700;
+
+  [lang="ja"] { margin-right: 6px; }
+}
+
+// Phones use the shops as the menu
+.street-links {
+  display: none;
+  gap: 28px;
 
   a {
     color: white;
     text-decoration: none;
 
     &:hover { text-decoration: underline; }
-    &:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    &:focus-visible { outline: 3px solid $cream; outline-offset: 4px; }
   }
-}
-
-.yard-logo {
-  font-family: $headers-font;
-  font-size: 20px;
-}
-
-// Phones use the containers as the menu
-.yard-links {
-  display: none;
-  gap: 28px;
 
   @media (min-width: 768px) { display: flex; }
 }
 
-.yard-cta {
-  padding: 8px 18px;
-  border: 1px solid rgba(white, 0.6);
-  border-radius: 999px;
-}
-
-.yard-intro {
-  padding: 72px 20px 0; // leaves room for the crane on phones
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin: auto 0;
+  padding: 20px 0 36px;
 
   h1 {
-    margin-bottom: 8px;
-    font-size: clamp(26px, 3vw, 40px);
+    margin-bottom: 20px;
+    font-size: clamp(36px, 6.4vw, 88px);
+    line-height: 1.05;
   }
 
   p {
-    max-width: 32ch;
     margin: 0;
+    color: $muted;
     font-size: 18px;
+  }
+
+  .intro-story {
+    margin-bottom: 12px;
+    color: $cream;
+    font-size: clamp(21px, 2.3vw, 30px);
+    font-weight: 700;
+    line-height: 1.35;
   }
 }
 
-.yard-stage {
+.intro-photo {
   width: 100%;
-  margin-top: auto;
-  padding: 24px 20px 0;
+  max-width: 220px; // keeps the first shop on the screen on phones
+  height: auto;
+  border-radius: 4px;
 }
 
-// Giant title that runs off both edges, partly hidden behind the containers
-.yard-title {
-  display: flex;
-  justify-content: center;
-  margin: 0 -20px 8px;
-  color: $yard-title;
-  font-family: $headers-font;
-  font-size: 17.5vw;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.yard-hint {
+.street-hint {
   margin: 0;
-  padding: 24px 20px;
-  font-weight: 600;
+  padding: 18px 0 22px;
+  border-top: 4px solid #3A3B42; // the pavement
+  color: $muted;
   text-align: center;
 }
 
+@media (max-width: 767px) {
+  .street-hint {
+    order: -1;
+    padding: 0 0 16px;
+    border: 0;
+    text-align: left;
+  }
+
+  // Keep the hint between the intro and the shops
+  .street-nav, .intro { order: -2; }
+  .shops { padding-bottom: 32px; }
+}
+
 @media (min-width: 768px) {
-  .yard-nav { padding: 20px 40px 28px; }
-  .yard-intro { padding: 36px 40px 0; }
-  .yard-title { margin-bottom: -5vw; }
-  .boxes { max-width: 960px; margin: 0 auto; }
+  .street { padding: 0 40px; }
+
+  .intro {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .intro-photo {
+    width: clamp(220px, 36vh, 340px);
+    max-width: none;
+  }
 }

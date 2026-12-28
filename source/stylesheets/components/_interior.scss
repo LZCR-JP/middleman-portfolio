@@ -1,0 +1,130 @@
+// An opened shop: a <dialog> with a sign, an awning and a shutter that rolls up
+.interior {
+  width: calc(100% - 24px);
+  max-width: 920px;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: $room;
+  color: white;
+  overflow: hidden;
+
+  &::backdrop {
+    background: rgba(black, 0.82);
+  }
+
+  h2 {
+    margin-bottom: 24px;
+    font-size: clamp(26px, 4vw, 42px);
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+
+  p {
+    max-width: 62ch;
+    margin-bottom: 20px;
+    line-height: 1.65;
+  }
+
+  a:focus-visible {
+    outline: 3px solid $cream;
+    outline-offset: 3px;
+  }
+
+  .awning {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+.interior-sign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 10px 20px;
+  background: $wall;
+  color: $cream;
+  font-weight: 700;
+
+  [lang="ja"] {
+    margin-left: 8px;
+    color: var(--paint);
+  }
+}
+
+.interior-close {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  color: $cream;
+
+  &:hover { color: white; }
+}
+
+.interior-room {
+  position: relative;
+  margin-top: -13px; // tucked behind the awning edge
+  overflow: hidden;
+}
+
+.interior-panel {
+  max-height: calc(100vh - 130px);
+  max-height: calc(100dvh - 130px);
+  padding: 40px 20px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  @media (min-width: 768px) {
+    min-height: 340px;
+    padding: 56px 48px 44px;
+  }
+}
+
+.interior-shutter {
+  @include shutter(26px);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  transition: transform 0.4s ease-in;
+}
+
+.interior.is-open .interior-shutter {
+  transform: translateY(-101%);
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.about-photo {
+  display: block;
+  width: 120px;
+  height: auto;
+  margin-bottom: 20px;
+  border-radius: 4px;
+
+  @media (min-width: 768px) {
+    float: right;
+    width: 220px;
+    margin: 0 0 24px 40px;
+  }
+}
+
+// Without JavaScript, the link's #hash still opens the shop
+html:not(.js) .interior:target {
+  display: block;
+  position: fixed;
+  top: 12px;
+  z-index: 10;
+
+  .interior-shutter { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interior .interior-shutter,
+  .interior.is-open .interior-shutter { transition: none; }
+}
