@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lance Roraldo">
+  <defs><clipPath id="tile"><rect width="512" height="512" rx="96"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="#0B0B0D"/>
+    <path fill="#FFF3DC" d="M146 212h104v156h124v88H146z"/>
+    <path fill="#E9462F" d="M100.4 0h4v116h-4z"/>
+    <path fill="#F5B02E" d="M202.8 0h4v116h-4z"/>
+    <path fill="#6FB56A" d="M305.2 0h4v116h-4z"/>
+    <path fill="#34B5B0" d="M407.6 0h4v116h-4z"/>
+    <path fill="#E9462F" d="M0 0h102.4v116a51.2 51.2 0 0 1-102.4 0z"/>
+    <path fill="#F5B02E" d="M102.4 0h102.4v116a51.2 51.2 0 0 1-102.4 0z"/>
+    <path fill="#6FB56A" d="M204.8 0h102.4v116a51.2 51.2 0 0 1-102.4 0z"/>
+    <path fill="#34B5B0" d="M307.2 0h102.4v116a51.2 51.2 0 0 1-102.4 0z"/>
+    <path fill="#F57C1F" d="M409.6 0h102.4v116a51.2 51.2 0 0 1-102.4 0z"/>
+  </g>
+</svg>

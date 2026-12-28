@@ -7,13 +7,29 @@
           content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <!-- Use the title from a page's frontmatter if it has one -->
     <% title = current_page.data.title || "Lance Roraldo | Full-Stack Developer in Tokyo" %>
-    <% description = "Junior full-stack developer in Tokyo building web apps with Ruby on Rails, PostgreSQL and AI (OpenAI API). Le Wagon Tokyo graduate." %>
+    <% description = "Full-stack developer in Tokyo building web apps with Ruby on Rails, PostgreSQL and AI (OpenAI API). Le Wagon Tokyo graduate." %>
+    <% page_url = "https://lance-roraldo.netlify.app#{current_page.url}" %>
+    <% share_image = "https://lance-roraldo.netlify.app/images/og-image.png" %>
     <title><%= title %></title>
     <meta name="description" content="<%= description %>">
+    <link rel="canonical" href="<%= page_url %>">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <!-- Link previews (LinkedIn, Slack, LINE, X). They need full URLs -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lance Roraldo">
+    <meta property="og:url" content="<%= page_url %>">
     <meta property="og:title" content="<%= title %>">
     <meta property="og:description" content="<%= description %>">
+    <meta property="og:image" content="<%= share_image %>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lance Roraldo, full-stack developer in Tokyo">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= title %>">
+    <meta name="twitter:description" content="<%= description %>">
+    <meta name="twitter:image" content="<%= share_image %>">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.1.2/css/all.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css">
     <%= stylesheet_link_tag "site" %>
