@@ -1,7 +1,7 @@
-<div class="street">
-  <nav class="street-nav" aria-label="Main">
+<div class="store">
+  <nav class="store-nav" aria-label="Main">
     <span class="open-sign"><span lang="ja">営業中</span> Open to work</span>
-    <div class="street-links">
+    <div class="store-links">
       <% data.sections.each do |section| %>
         <a href="#<%= section.slug %>"><%= section.name %></a>
       <% end %>
@@ -17,17 +17,18 @@
     <%= image_tag 'lance.jpg', alt: 'Lance Roraldo, smiling, in glasses and a dark jacket', class: 'intro-photo', width: 720, height: 720 %>
   </header>
 
-  <main class="shops">
-    <% data.sections.each do |section| %>
-      <a href="#<%= section.slug %>" class="shop paint-<%= section.paint %>" aria-label="Open <%= section.name %>">
-        <span class="shop-sign">
-          <span class="shop-ja" lang="ja"><%= section.ja %></span>
-          <span class="shop-name"><%= section.name %></span>
-        </span>
-        <span class="awning"></span>
-        <span class="shop-window"><span class="shop-shutter"></span></span>
-      </a>
-    <% end %>
+  <main class="counter">
+    <div class="case">
+      <% data.sections.each do |section| %>
+        <a href="#<%= section.slug %>" class="cut" aria-label="Open <%= section.name %>">
+          <%= image_tag section.image, alt: '', class: 'cut-image', width: 240, height: 150 %>
+          <span class="cut-tag">
+            <span class="cut-name"><%= section.name %></span>
+            <span class="cut-type"><%= section.cut %> <span lang="ja"><%= section.ja %></span></span>
+          </span>
+        </a>
+      <% end %>
+    </div>
+    <p class="counter-front">Pick a cut</p>
   </main>
-  <p class="street-hint">Pick a shutter to open</p>
 </div>

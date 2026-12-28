@@ -1,0 +1,120 @@
+// The glass display case
+.case {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+  padding: 22px 14px 0;
+  border: 6px solid $steel-light;
+  border-width: 10px 6px 0;
+  // The lamp at the top of the case, then the dark back wall
+  background:
+    linear-gradient(rgba($cream, 0.95) 0 5px, transparent 5px),
+    radial-gradient(ellipse at 50% 0, rgba($cream, 0.34), transparent 70%),
+    #191A1E;
+}
+
+.cut {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 26px;
+  color: $ink;
+  text-decoration: none;
+
+  &:first-child { grid-column: 1 / -1; }
+  &:hover { color: $ink; }
+
+  &:focus-visible {
+    outline: 3px solid $cream;
+    outline-offset: 2px;
+  }
+
+  // Steel tray under the meat
+  &::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 12px;
+    left: 0;
+    height: 46px;
+    border-radius: 3px;
+    background: linear-gradient(#C9CCD2, #7E828B);
+  }
+
+  // Strip of plastic grass, like in a real butcher's case
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 18px;
+    background: conic-gradient(from 160deg at 50% 0, $grass 40deg, transparent 0) 0 0 / 10px 18px;
+  }
+}
+
+.cut-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  margin-bottom: -10px;
+  filter: drop-shadow(0 8px 6px rgba(black, 0.5));
+  transition: transform 0.35s ease;
+}
+
+.cut:hover .cut-image { transform: translateY(-8px); }
+.cut.is-open .cut-image { transform: translateY(-26px) scale(1.08); }
+
+.cut-tag {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 190px;
+  padding: 8px 10px;
+  border-bottom: 4px solid $beef;
+  border-radius: 3px;
+  background: $cream;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.cut-name {
+  font-family: $headers-font;
+  font-size: 18px;
+}
+
+.cut-type {
+  font-size: 13px;
+
+  [lang="ja"] { display: block; }
+}
+
+.counter-front {
+  margin: 0;
+  padding: 16px;
+  border-top: 8px solid $steel-light;
+  background: linear-gradient($steel, #17181B);
+  color: $cream;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .case {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0 14px;
+    padding: 34px 22px 0;
+  }
+
+  .cut:first-child { grid-column: auto; }
+  .cut-name { font-size: clamp(14px, 1.5vw, 20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cut-image { transition: none; }
+}

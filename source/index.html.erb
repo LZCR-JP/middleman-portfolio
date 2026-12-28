@@ -1,19 +1,16 @@
-<!-- Intro with photo, then a street of clickable shops -->
+<!-- Intro with photo, then a butcher's display case of clickable cuts -->
 <%= partial 'partials/banner' %>
 
-<!-- One dialog per shop. Each opens from its own link (#projects, #about...) -->
+<!-- One dialog per cut, styled as butcher paper. Each opens from its own link (#projects, #about...) -->
 <% data.sections.each do |section| %>
-  <dialog class="interior paint-<%= section.paint %>" id="<%= section.slug %>" aria-labelledby="<%= section.slug %>-title">
-    <div class="interior-sign">
-      <span><%= section.name %> <span lang="ja"><%= section.ja %></span></span>
-      <a href="#" class="interior-close">Close</a>
+  <dialog class="paper" id="<%= section.slug %>" aria-labelledby="<%= section.slug %>-title">
+    <div class="paper-label">
+      <%= image_tag section.image, alt: '', width: 240, height: 150 %>
+      <span><%= section.name %></span>
+      <a href="#" class="paper-close">Close</a>
     </div>
-    <div class="awning"></div>
-    <div class="interior-room">
-      <div class="interior-panel">
-        <%= partial "partials/#{section.slug}" %>
-      </div>
-      <div class="interior-shutter" aria-hidden="true"></div>
+    <div class="paper-content">
+      <%= partial "partials/#{section.slug}" %>
     </div>
   </dialog>
 <% end %>

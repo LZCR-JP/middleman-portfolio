@@ -1,25 +1,30 @@
-# One entry = one shop on the home page street.
+# One entry = one cut in the display case on the home page.
 # slug:  the #hash in the URL, and the partial it opens (source/partials/<slug>.html.erb)
-# name:  English sign
-# ja:    Japanese sign
-# paint: awning colour, see source/stylesheets/components/_shop.scss
+# name:  big text on the price tag
+# cut, ja: name of the beef cut in English and Japanese
+# image: drawing in source/images/cuts/
 - slug: projects
   name: Projects
-  ja: 作品
-  paint: red
+  cut: Rib eye
+  ja: リブロース
+  image: cuts/rib-eye.svg
 - slug: about
   name: About me
-  ja: 自己紹介
-  paint: amber
+  cut: T-bone
+  ja: Tボーン
+  image: cuts/t-bone.svg
 - slug: process
   name: How I work
-  ja: 進め方
-  paint: green
+  cut: Brisket
+  ja: ブリスケット
+  image: cuts/brisket.svg
 - slug: skills
   name: Skills
-  ja: 道具
-  paint: teal
+  cut: Short ribs
+  ja: ショートリブ
+  image: cuts/short-ribs.svg
 - slug: contact
   name: Contact
-  ja: 連絡先
-  paint: pink
+  cut: Tenderloin
+  ja: ヒレ
+  image: cuts/tenderloin.svg

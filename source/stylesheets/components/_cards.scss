@@ -12,7 +12,7 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 4px;
-  background: rgba(white, 0.08);
+  background: $cream;
 
   img {
     width: 100%;
@@ -53,6 +53,6 @@
 .stack-item {
   padding: 2px 8px;
   border-radius: 2px;
-  background: rgba(white, 0.14);
+  background: rgba($ink, 0.1);
   font-size: 13px;
 }

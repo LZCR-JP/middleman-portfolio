@@ -1,25 +1,24 @@
-.btn-shop {
+.btn-main {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px; // comfortable tap size
   padding: 8px 20px;
-  border: 2px solid $cream;
+  border: 2px solid $beef;
   border-radius: 4px;
-  background: $cream;
-  color: $street-black;
+  background: $beef;
+  color: $cream;
   font-weight: 700;
   text-decoration: none;
 
   &:hover {
-    background: white;
-    border-color: white;
-    color: $street-black;
+    background: $ink;
+    border-color: $ink;
+    color: $cream;
   }
 }
 
-.btn-shop-outline {
+.btn-main-outline {
   background: transparent;
-  border-color: rgba(white, 0.5);
-  color: white;
+  color: $beef;
 }

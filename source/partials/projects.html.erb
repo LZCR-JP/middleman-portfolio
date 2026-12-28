@@ -13,9 +13,9 @@
         </div>
         <div class="card-links">
           <% if project.online? %>
-            <%= link_to 'Live site', project.url, class: 'btn-shop', target: '_blank', rel: 'noopener', "aria-label": "#{project.name} live site" %>
+            <%= link_to 'Live site', project.url, class: 'btn-main', target: '_blank', rel: 'noopener', "aria-label": "#{project.name} live site" %>
           <% end %>
-          <%= link_to 'GitHub', project.github, class: 'btn-shop btn-shop-outline', target: '_blank', rel: 'noopener', "aria-label": "#{project.name} on GitHub" %>
+          <%= link_to 'GitHub', project.github, class: 'btn-main btn-main-outline', target: '_blank', rel: 'noopener', "aria-label": "#{project.name} on GitHub" %>
         </div>
       </div>
     </article>
