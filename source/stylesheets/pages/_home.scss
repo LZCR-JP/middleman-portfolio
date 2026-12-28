@@ -1,11 +1,11 @@
-// The blue container yard
+// The black container yard
 .yard {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
-  background: linear-gradient($yard-blue 70%, $yard-blue-dark);
+  background: linear-gradient($yard-black 70%, $yard-floor);
   color: white;
 }
 
@@ -69,7 +69,7 @@
   display: flex;
   justify-content: center;
   margin: 0 -20px 8px;
-  color: #DCE8FF;
+  color: $yard-title;
   font-family: $headers-font;
   font-size: 17.5vw;
   line-height: 0.9;
